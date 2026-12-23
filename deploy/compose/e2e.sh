@@ -4,7 +4,8 @@
 #   2. Kafka chaos: stop Kafka mid-session, start it again, no event lost (tests/e2e/kafka_check.py)
 #   3. post-trade: ledger caught up and zero-sum, a bot's trades in its P&L and on the leaderboard, survives a restart
 #      (tests/e2e/posttrade_check.py)
-#   4. deterministic replay of the LIVE journal: stop the exchange, replay its journal in a one-off container,
+#   4. MCP server: an AI client sees the same trades and P&L as the bot that made them (tests/e2e/mcp_check.py)
+#   5. deterministic replay of the LIVE journal: stop the exchange, replay its journal in a one-off container,
 #      require the same event-log checksum, start the exchange again (from the snapshot taken at the stop).
 set -uo pipefail
 cd "$(dirname "$0")/../.."
@@ -22,6 +23,10 @@ uv run python tests/e2e/kafka_check.py --outage "${E2E_KAFKA_OUTAGE:-8}" || stat
 echo
 echo "== Post-trade"
 uv run python tests/e2e/posttrade_check.py --outage "${E2E_POSTTRADE_OUTAGE:-5}" || status=1
+
+echo
+echo "== MCP server"
+uv run python tests/e2e/mcp_check.py || status=1
 
 echo
 echo "== Replay of the live journal"

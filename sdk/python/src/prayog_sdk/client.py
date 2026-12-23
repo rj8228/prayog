@@ -169,6 +169,20 @@ class PrayogClient:
             for t in await self._request("GET", "/api/v1/market/tickers", auth=False)
         ]
 
+    async def get(
+        self,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        auth: bool = True,
+        post_trade: bool = False,
+    ) -> Any:
+        """Any other read endpoint, as plain JSON, with this client's token, retry and errors.
+        ``post_trade`` sends it to the post-trade service's address."""
+        return await self._request(
+            "GET", path, auth=auth, params=params, base=self._post_trade if post_trade else ""
+        )
+
     # ---- plumbing
 
     async def auth_headers(self) -> dict[str, str]:
@@ -182,12 +196,21 @@ class PrayogClient:
         return self.settings.post_trade_url or self.settings.api_url
 
     async def _request(
-        self, method: str, path: str, *, auth: bool = True, json: Any = None, base: str = ""
+        self,
+        method: str,
+        path: str,
+        *,
+        auth: bool = True,
+        json: Any = None,
+        params: dict[str, Any] | None = None,
+        base: str = "",
     ) -> Any:
         url = (base or self.settings.api_url) + path
         for attempt in range(2):
             headers = await self.auth_headers() if auth else {}
-            response = await self._http.request(method, url, headers=headers, json=json)
+            response = await self._http.request(
+                method, url, headers=headers, json=json, params=params
+            )
             if response.status_code == 401 and auth and attempt == 0:
                 self.tokens.invalidate()  # expired or rotated: fetch a new token once and retry
                 continue

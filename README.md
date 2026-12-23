@@ -7,6 +7,7 @@ It runs on one machine with `make up`:
 - simulated traders (a market maker, noise and momentum traders);
 - a trading workspace in the browser;
 - a Python bot SDK;
+- a read-only MCP server, so an AI assistant can look at the market, an account and system health;
 - a Kafka event stream into a post-trade ledger with P&L and a leaderboard;
 - an ops page to run a whole simulated day, and Grafana dashboards.
 
@@ -16,6 +17,7 @@ Progress: [docs/PROGRESS.md](docs/PROGRESS.md). Docs site: https://rj8228.github
 
 - **Visit and trade:** [docs/guides/using-the-market.md](docs/guides/using-the-market.md)
 - **Build a trading bot:** [docs/bots/](docs/bots/README.md)
+- **Connect Claude or another AI assistant:** [docs/runbook/17-mcp-server.md](docs/runbook/17-mcp-server.md)
 - **Run, check and debug:** [docs/runbook/](docs/runbook/README.md); what breaks and how it recovers:
   [docs/failure-modes.md](docs/failure-modes.md)
 - **Learn how it works:** [docs/learnings/](docs/learnings/README.md), the decisions in [docs/adr/](docs/adr/index.md),
@@ -94,7 +96,7 @@ Measured on an Apple M1 laptop; every number has its command, machine and date i
 ## Status
 
 The MVP is complete: sessions S1-S22, the admin console, workspace and browser strategies, duplicate client order
-IDs, snapshots, journal archiving and allocation work. 23 decisions are recorded in [docs/adr/](docs/adr/index.md),
+IDs, snapshots, journal archiving and allocation work. 24 decisions are recorded in [docs/adr/](docs/adr/index.md),
 and [docs/failure-modes.md](docs/failure-modes.md) maps each failure to the test that proves recovery.
 
 Still open (details in [docs/PROGRESS.md](docs/PROGRESS.md)):

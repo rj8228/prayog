@@ -156,3 +156,16 @@ async def test_post_trade_calls_can_go_to_their_own_address(exchange):
         assert str(exchange.requests[-1].url) == "http://post-trade:8081/api/v1/account/pnl"
         await c.open_orders()
         assert str(exchange.requests[-1].url).startswith(SETTINGS.api_url)
+
+
+async def test_get_reads_any_endpoint_with_parameters_and_the_right_address(exchange):
+    http = httpx.AsyncClient(transport=httpx.MockTransport(exchange))
+    settings = dataclasses.replace(SETTINGS, post_trade_url="http://post-trade:8081")
+    async with PrayogClient(settings, http=http) as c:
+        await c.get("/api/v1/leaderboard", params={"limit": 3}, auth=False, post_trade=True)
+        sent = exchange.requests[-1]
+        assert str(sent.url) == "http://post-trade:8081/api/v1/leaderboard?limit=3"
+        assert "authorization" not in sent.headers
+        await c.get("/api/v1/ops/status")
+        assert str(exchange.requests[-1].url) == f"{SETTINGS.api_url}/api/v1/ops/status"
+        assert exchange.requests[-1].headers["authorization"] == "Bearer t1"

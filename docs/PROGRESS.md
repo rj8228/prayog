@@ -86,6 +86,12 @@ Parked: JEV-model bot (needs an API key).
 - [x] Multi-arch images — ADR 0021 (`make images`, CI job)
 - [x] Phase 2 items pulled into scope (agent rate-limit tier) — ADR 0020
 
+## Prayog Desk (AI layer, started 2026-12-23)
+- [x] Phase 1: read-only MCP server, 13 tools over the exchange, ledger, journal and Prometheus — ADR 0024
+- [ ] Phase 2: Ops Copilot with RAG over docs/ and an eval set
+- [ ] Phase 3: tracing, cost dashboard, LLM record and replay
+- [ ] Phase 4: Trader Assistant in the workspace, with guarded order placement
+
 ## Backlog (from the handoff, focus plan and ideas docs, 2026-10-07)
 
 MVP close-out
