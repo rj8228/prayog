@@ -28,5 +28,6 @@ decision is tested.
 | 0021 | [Multi-arch images](0021-multi-arch-images.md) | 2026-10-07 |
 | 0022 | [Journal archiving: gzip finished segments, keep every record](0022-journal-archiving.md) | 2026-10-08 |
 | 0023 | [A boxing-free order index; GC settings measured, not changed](0023-boxing-free-order-index.md) | 2026-10-08 |
+| 0024 | [Read-only MCP server: typed tools, a GET-only client, stdio](0024-read-only-mcp-server.md) | 2026-12-23 |
 
 New ADRs go in this folder as `NNNN-short-title.md`; add a row here and an entry under **Decisions** in `mkdocs.yml`.

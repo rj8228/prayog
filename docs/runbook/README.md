@@ -24,6 +24,7 @@ simulated traders, web app). Every command and expectation was run against the l
 | 14 | [Workspace and strategies](14-workspace-and-strategies.md) | Drag, resize, swap panels; one-click trading; running strategies |
 | 15 | [Ops page](15-ops-page.md) | Run a simulated day, steer the traders, watch Kafka, the ledger and snapshots |
 | 16 | [Observability](16-observability.md) | Prometheus and Grafana: the live dashboard, targets, watching an outage |
+| 17 | [MCP server](17-mcp-server.md) | Let Claude or another AI assistant look at the market, your account and system health |
 
 ## Addresses
 
@@ -39,6 +40,7 @@ simulated traders, web app). Every command and expectation was run against the l
 | `localhost:5432` | PostgreSQL (database `prayog`) | `POSTGRES_USER` / `POSTGRES_PASSWORD` in `.env` |
 | `localhost:9094` | Kafka for tools on your machine | none |
 | `localhost:6379` | Redis | none |
+| `localhost:9090` | Prometheus (profile `obs`) | none |
 
 Use Chrome or Firefox; Safari is untested with `*.localhost` names (see [Debugging](07-debugging.md)).
 

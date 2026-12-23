@@ -53,6 +53,7 @@ Interactive explainers in [`docs/overview/`](../overview/index.md), each with a 
 | Journal archiving | [step-2-journal-archiving.md](step-2-journal-archiving.md) | Segmented logs, retention vs archiving, safe points, crash-safe file replacement, memory in background jobs |
 | Allocation and GC | [step-3-allocation-and-gc.md](step-3-allocation-and-gc.md) | JFR allocation sampling, boxing, open addressing, backward-shift deletion, GC pauses vs tail, interleaved A/B |
 | S22 Docs and demo | [S22-docs-and-demo.md](S22-docs-and-demo.md) | Failure-mode tables as test indexes, diagrams as code, demo storytelling |
+| MCP server | [step-4-mcp-server.md](step-4-mcp-server.md) | Model Context Protocol, tool design for models, least privilege, prompt injection, two clocks |
 | Industry context | [industry-context.md](industry-context.md) | Exchange vs trading firm, HFT components, what production engines do differently |
 
 ## Themes so far

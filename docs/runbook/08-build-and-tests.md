@@ -9,7 +9,7 @@
 | Deterministic replay check | `make replay-check` | `replay-check: 51001 commands, ~69000 events, sha256 ...` and `BUILD SUCCESS` |
 | Stack acceptance | `make smoke` | `All checks passed.` (stack must be up) |
 | Live market correctness | `make e2e` (`E2E_SECONDS=60` to watch longer) | `20/20 checks passed`, replay `MATCH`, `E2E passed.` |
-| Python only | `uv run pytest -q` | SDK and agents tests |
+| Python only | `uv run pytest -q` | SDK, agents and MCP server tests |
 | Web only | `cd apps/web && pnpm test` | Vitest |
 | Format code | `make fmt` | Rewrites Java, Python and web files to the project style |
 | Lint without changing | `make lint` | Exit code 0; it prints each tool's command (Spotless, Ruff, ESLint) |

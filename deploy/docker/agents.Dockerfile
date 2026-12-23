@@ -11,8 +11,10 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 COPY pyproject.toml uv.lock ./
 COPY sdk/python sdk/python
 COPY services/agents services/agents
+# uv needs every workspace member's pyproject.toml to read the lock; the MCP server itself stays out of the image.
+COPY services/mcp/pyproject.toml services/mcp/
 # Exact versions from uv.lock; no dev tools in the image.
-RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --package prayog-agents
 RUN useradd --system --uid 10002 agents
 USER agents
 CMD ["/app/.venv/bin/python", "-m", "prayog_agents"]
